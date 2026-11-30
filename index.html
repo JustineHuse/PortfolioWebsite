@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08070b">
+  <meta name="description" content="Selected work, experience, and contact information for Your Name.">
+  <title>Your Name — Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root{--bg:#08070b;--panel:#100c15;--text:#f7f5fb;--muted:#b6aebe;--purple:#d452ff;--purple-light:#e39bff;--line:rgba(255,255,255,.2);--mono:'DM Mono',monospace;--sans:'Space Grotesk',Arial,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:96px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);background-image:radial-gradient(ellipse at 55% 9%,rgba(104,35,151,.24),transparent 40%),radial-gradient(ellipse at 88% 55%,rgba(64,22,102,.18),transparent 42%);background-attachment:fixed}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(1440px,calc(100% - 80px));margin-inline:auto}
+    .topbar{height:82px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-top:0;position:relative;z-index:10}
+    .logo{padding-left:28px;font-size:26px;line-height:1;font-weight:700;letter-spacing:-1.7px}
+    .logo span{color:var(--purple)}
+    .nav{align-self:stretch;display:flex;align-items:stretch}
+    .nav a{display:flex;align-items:center;padding:0 19px;border-left:1px solid var(--line);font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#e5dfe9;transition:color .2s,background .2s}
+    .nav a:hover{color:var(--purple-light);background:rgba(212,82,255,.06)}
+    .nav .nav-contact{color:var(--purple-light)}
+    .menu-toggle{display:none;color:var(--text);background:none;border:0;padding:12px;cursor:pointer}
+    .menu-toggle svg{display:block}
+    .eyebrow{color:var(--purple);font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+    .button{min-height:52px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:16px;border:1px solid var(--purple);color:white;background:transparent;font:500 11px var(--mono);letter-spacing:.13em;text-transform:uppercase;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+    .button:hover{background:var(--purple);color:#110719;box-shadow:0 0 26px rgba(212,82,255,.35);transform:translateY(-3px)}
+    .button .arrow{font:18px var(--sans);line-height:1}
+    .hero{padding:96px 0 44px}
+    .hero-copy{max-width:1090px}
+    h1,h2,h3,p{margin-top:0}
+    h1{margin:20px 0 24px;max-width:1090px;font-size:clamp(58px,9.2vw,136px);line-height:.86;letter-spacing:-.085em;text-transform:uppercase;font-weight:700}
+    .hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:40px}
+    .hero-bottom p{max-width:500px;margin:0;color:#d0c9d5;font-size:16px;line-height:1.75}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .image-placeholder{position:relative;overflow:hidden;background:#030304;border:1px solid rgba(212,82,255,.18);isolation:isolate;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+    .image-placeholder::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(181,48,255,.18),transparent 44%),radial-gradient(ellipse at 50% 110%,rgba(121,35,186,.17),transparent 54%);transition:opacity .3s}
+    .image-placeholder:hover{transform:translateY(-6px);border-color:rgba(212,82,255,.75);box-shadow:0 18px 55px rgba(70,19,109,.27)}
+    .hero-image{height:min(57vw,650px);min-height:370px;margin-top:38px}
+    .image-label{position:absolute;left:20px;bottom:18px;z-index:1;color:#aaa1b3;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+    .ticker{overflow:hidden;white-space:nowrap;background:var(--purple);color:#100816;padding:14px 0;margin:0 0 34px;transform:rotate(-.8deg) scale(1.02)}
+    .ticker-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
+    .ticker:hover .ticker-track{animation-play-state:paused}
+    .ticker-group{display:flex;align-items:center;gap:25px;padding-right:25px;font:700 14px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+    .ticker-group b{font:700 22px var(--sans);letter-spacing:-.06em}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    section{padding:96px 0}
+    .section-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:42px}
+    h2{margin:12px 0 0;max-width:850px;font-size:clamp(42px,6.6vw,88px);line-height:.9;letter-spacing:-.075em;text-transform:uppercase;font-weight:700}
+    .section-copy{max-width:430px;margin:0;color:#c5bfcb;font-size:14px;line-height:1.8}
+    .portfolio{border-top:1px solid var(--line)}
+    .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .project-card{min-width:0}
+    .project-card:nth-child(even){margin-top:72px}
+    .project-image{height:clamp(280px,42vw,540px)}
+    .project-card:hover .project-image{transform:translateY(-5px);border-color:rgba(212,82,255,.75);box-shadow:0 18px 55px rgba(70,19,109,.27)}
+    .project-info{display:flex;justify-content:space-between;align-items:start;gap:18px;padding:18px 2px 0}
+    .project-info h3{margin:0 0 7px;font-size:clamp(20px,2.4vw,31px);line-height:1;letter-spacing:-.05em;text-transform:uppercase}
+    .project-info p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+    .project-number{padding-top:4px;color:var(--purple-light);font:11px var(--mono)}
+    .about{background:linear-gradient(115deg,rgba(31,15,42,.82),rgba(11,9,15,.92));border-block:1px solid rgba(212,82,255,.22)}
+    .about-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(36px,8vw,120px);align-items:center}
+    .about-image{min-height:560px}
+    .about-copy h2{font-size:clamp(44px,6vw,78px);margin-bottom:24px}
+    .about-copy p{max-width:650px;color:#c5bfcb;font-size:15px;line-height:1.9}
+    .about-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .experience-list{border-top:1px solid var(--line)}
+    .experience-row{display:grid;grid-template-columns:100px 1fr 1.2fr 150px;gap:22px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
+    .experience-row:hover{padding-inline:14px;background:rgba(212,82,255,.055)}
+    .experience-date{color:var(--purple-light);font:12px var(--mono)}
+    .experience-row h3{margin:0;font-size:21px;line-height:1.1;letter-spacing:-.04em;text-transform:uppercase}
+    .experience-row .company{display:block;margin-top:7px;color:var(--muted);font-size:12px;text-transform:none;letter-spacing:0}
+    .experience-row p{margin:0;color:#c5bfcb;font-size:13px;line-height:1.65}
+    .experience-tag{justify-self:end;padding:8px 10px;border:1px solid rgba(212,82,255,.45);color:var(--purple-light);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+    .info-card{padding:24px;border:1px solid var(--line);background:rgba(255,255,255,.015);transition:border-color .25s,transform .25s,background .25s}
+    .info-card:hover{transform:translateY(-4px);border-color:rgba(212,82,255,.65);background:rgba(212,82,255,.045)}
+    .info-card .eyebrow{margin-bottom:18px}
+    .info-card h3{margin:0 0 9px;font-size:19px;text-transform:uppercase;letter-spacing:-.04em}
+    .info-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+    .resume-band{padding:68px 0;background:linear-gradient(110deg,#a92ed0,#76299f 60%,#451d63)}
+    .resume-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .resume-inner h2{max-width:760px;margin:12px 0 0;font-size:clamp(34px,5vw,64px)}
+    .resume-inner .eyebrow{color:#f0c4ff}
+    .resume-inner .button{flex-shrink:0;border-color:white}
+    .resume-inner .button:hover{background:white;color:#291238}
+    .contact{border-top:1px solid rgba(212,82,255,.25)}
+    .contact-grid{display:grid;grid-template-columns:1fr .8fr;gap:50px;align-items:end}
+    .contact h2{font-size:clamp(48px,7vw,96px)}
+    .contact-copy{max-width:520px;margin:22px 0 0;color:#c5bfcb;font-size:15px;line-height:1.8}
+    .contact-list{border-top:1px solid var(--line)}
+    .contact-link{display:flex;justify-content:space-between;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;transition:color .2s,padding .2s}
+    .contact-link:hover{padding-left:9px;color:var(--purple-light)}
+    .contact-link span:last-child{color:var(--purple);font-size:18px}
+    footer{padding:32px 0 24px;background:#050407;border-top:1px solid rgba(212,82,255,.26)}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .footer-note{color:#a69dac;font:10px var(--mono);letter-spacing:.05em;text-transform:uppercase}
+    .footer-nav{display:flex;gap:22px;color:#c5bfcb;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .reveal{opacity:0;transform:translateY(34px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.25,1)}
+    .reveal.in-view{opacity:1;transform:translateY(0)}
+    .hero .eyebrow,.hero h1,.hero-bottom,.hero-image{animation:enter .8s both cubic-bezier(.2,.75,.25,1)}
+    .hero h1{animation-delay:.08s}.hero-bottom{animation-delay:.16s}.hero-image{animation-delay:.24s}
+    @keyframes enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:850px){.wrap{width:calc(100% - 40px)}.topbar{height:74px}.logo{padding-left:18px}.menu-toggle{display:block;margin-left:auto;border-left:1px solid var(--line);height:100%;padding-inline:20px}.nav{display:none;position:absolute;top:73px;left:-1px;right:-1px;align-self:auto;flex-direction:column;background:#0c0910;border:1px solid var(--line);box-shadow:0 20px 35px rgba(0,0,0,.35)}.nav.is-open{display:flex}.nav a{min-height:54px;border-left:0;border-bottom:1px solid var(--line);padding:0 20px}.hero{padding-top:72px}.hero-bottom{align-items:start;flex-direction:column;gap:22px}.hero-image{height:54vw;min-height:320px}.section-heading{align-items:start;flex-direction:column;margin-bottom:30px}.about-grid{grid-template-columns:.8fr 1.2fr;gap:36px}.about-image{min-height:440px}.experience-row{grid-template-columns:72px 1fr 1.1fr}.experience-tag{display:none}.contact-grid{grid-template-columns:1fr;gap:32px}}
+    @media(max-width:600px){.wrap{width:calc(100% - 32px)}.topbar{width:100%}.logo{font-size:23px}.hero{padding:58px 0 32px}h1{font-size:clamp(52px,14vw,84px)}.hero-bottom p{font-size:14px}.hero-actions{width:100%}.hero-actions .button{flex:1;padding-inline:12px;font-size:10px}.hero-image{height:74vw;min-height:280px;margin-top:28px}.ticker{margin-bottom:10px}.ticker-group{font-size:12px;gap:18px}section{padding:68px 0}h2{font-size:clamp(39px,11vw,62px)}.project-grid{grid-template-columns:1fr;gap:34px}.project-card:nth-child(even){margin-top:0}.project-image{height:78vw;max-height:440px}.about-grid{grid-template-columns:1fr;gap:28px}.about-image{min-height:330px}.about-copy h2{font-size:clamp(42px,11vw,64px)}.experience-row{grid-template-columns:54px 1fr;gap:10px 14px;padding:22px 0}.experience-row p{grid-column:2}.experience-row h3{font-size:18px}.info-grid{grid-template-columns:1fr;gap:9px;margin-top:24px}.info-card{padding:20px}.resume-band{padding:54px 0}.resume-inner{align-items:start;flex-direction:column}.resume-inner h2{font-size:clamp(36px,10vw,56px)}.contact h2{font-size:clamp(48px,13vw,76px)}.footer-row{align-items:start;flex-direction:column}.footer-nav{flex-wrap:wrap;gap:16px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="logo" href="#top" aria-label="Your Name home">YOUR NAME<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
+      <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-hidden="true"><path d="M1 2H25M1 10H25M1 18H25" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <nav class="nav" id="main-nav" aria-label="Main navigation">
+      <a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#experience">Experience</a><a class="nav-contact" href="#contact">Contact <span class="arrow">↗</span></a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><div class="eyebrow">Portfolio / 2026</div><h1 id="hero-title">Creative work<br>with a point of view.</h1>
+        <div class="hero-bottom"><p>Welcome to my portfolio. I bring ideas to life through thoughtful work, clear communication, and a little bit of experimentation. Replace this intro with a few lines about what you do.</p>
+          <div class="hero-actions"><a class="button" href="#portfolio">Explore my work <span class="arrow">↓</span></a><a class="button" href="#contact">Get in touch <span class="arrow">↗</span></a></div>
+        </div>
+      </div>
+      <div class="image-placeholder hero-image" role="img" aria-label="Black placeholder for a portfolio cover image"><span class="image-label">Cover image / add your image</span></div>
+    </section>
+    <div class="ticker" aria-label="Portfolio specialties"><div class="ticker-track">
+      <div class="ticker-group"><span>Selected work</span><b>✳</b><span>Ideas into impact</span><b>✳</b><span>Portfolio / 2026</span><b>✳</b></div>
+      <div class="ticker-group" aria-hidden="true"><span>Selected work</span><b>✳</b><span>Ideas into impact</span><b>✳</b><span>Portfolio / 2026</span><b>✳</b></div>
+    </div></div>
+    <section class="portfolio wrap" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="section-heading"><div><div class="eyebrow">01 / Selected projects</div><h2 id="portfolio-title">Portfolio</h2></div><p class="section-copy">A selection of projects I’ve worked on. Add your images, project names, and short descriptions below.</p></div>
+      <div class="project-grid">
+        <article class="project-card"><a href="#contact" aria-label="Add a link for project one"><div class="image-placeholder project-image"><span class="image-label">Project image / 01</span></div></a><div class="project-info"><div><h3>Project one</h3><p>Project type · Year</p></div><span class="project-number">01 / 04</span></div></article>
+        <article class="project-card"><a href="#contact" aria-label="Add a link for project two"><div class="image-placeholder project-image"><span class="image-label">Project image / 02</span></div></a><div class="project-info"><div><h3>Project two</h3><p>Project type · Year</p></div><span class="project-number">02 / 04</span></div></article>
+        <article class="project-card"><a href="#contact" aria-label="Add a link for project three"><div class="image-placeholder project-image"><span class="image-label">Project image / 03</span></div></a><div class="project-info"><div><h3>Project three</h3><p>Project type · Year</p></div><span class="project-number">03 / 04</span></div></article>
+        <article class="project-card"><a href="#contact" aria-label="Add a link for project four"><div class="image-placeholder project-image"><span class="image-label">Project image / 04</span></div><div class="project-info"><div><h3>Project four</h3><p>Project type · Year</p></div><span class="project-number">04 / 04</span></div></a></article>
+      </div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title"><div class="wrap about-grid">
+      <div class="image-placeholder about-image" role="img" aria-label="Black placeholder for a portrait or personal image"><span class="image-label">Portrait / add your image</span></div>
+      <div class="about-copy"><div class="eyebrow">02 / A little about me</div><h2 id="about-title">Curious by nature. Focused on the details.</h2><p>Hi, I’m Your Name. Use this space to introduce yourself in your own words: what you care about, the kind of work you enjoy, and how you like to work with people. Keep it personal and specific.</p><p>I’m always interested in good ideas and thoughtful collaborations. Reach out and tell me what you’re working on.</p><div class="about-links"><a class="button" href="#contact">Contact me <span class="arrow">↗</span></a><a class="button" href="resume.pdf" download>Download resume <span class="arrow">↓</span></a></div></div>
+    </div></section>
+    <section class="wrap experience" id="experience" aria-labelledby="experience-title">
+      <div class="section-heading"><div><div class="eyebrow">03 / Background</div><h2 id="experience-title">Experience</h2></div><p class="section-copy">Add your roles, education, credentials, and other details that help tell your story.</p></div>
+      <div class="experience-list">
+        <article class="experience-row"><span class="experience-date">20XX—NOW</span><h3>Job title<span class="company">Company or organization</span></h3><p>In one or two sentences, describe your role, what you contributed, or a result you’re proud of.</p><span class="experience-tag">Full time</span></article>
+        <article class="experience-row"><span class="experience-date">20XX—20XX</span><h3>Previous role<span class="company">Company or organization</span></h3><p>Share a concise summary of your responsibilities, projects, and impact in this role.</p><span class="experience-tag">Experience</span></article>
+        <article class="experience-row"><span class="experience-date">20XX—20XX</span><h3>Education / training<span class="company">School or program</span></h3><p>Add your degree, training, certification, or another important part of your background.</p><span class="experience-tag">Education</span></article>
+      </div>
+      <div class="info-grid">
+        <article class="info-card"><div class="eyebrow">Details / 01</div><h3>Core strengths</h3><p>Add a few skills, tools, or areas of expertise that are important to your work.</p></article>
+        <article class="info-card"><div class="eyebrow">Details / 02</div><h3>Recognition</h3><p>List awards, certifications, talks, publications, or other highlights.</p></article>
+        <article class="info-card"><div class="eyebrow">Details / 03</div><h3>Currently</h3><p>Share what you’re learning, building, or looking forward to right now.</p></article>
+      </div>
+    </section>
+    <section class="resume-band" aria-label="Resume download"><div class="wrap resume-inner"><div><div class="eyebrow">A closer look</div><h2>Want the full story?</h2></div><a class="button" href="resume.pdf" download>Download full resume <span class="arrow">↓</span></a></div></section>
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title"><div class="contact-grid"><div><div class="eyebrow">04 / Say hello</div><h2 id="contact-title">Let’s make something good.</h2><p class="contact-copy">Have a project, an opportunity, or just want to say hello? Add your preferred contact details and links here.</p></div><div class="contact-list">
+      <a class="contact-link" href="mailto:your.email@example.com"><span>Email</span><span>↗</span></a>
+      <a class="contact-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><span>LinkedIn / profile link</span><span>↗</span></a>
+      <a class="contact-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer"><span>Social / portfolio link</span><span>↗</span></a>
+    </div></div></section>
+  </main>
+  <footer><div class="wrap footer-row"><a class="logo" href="#top">YOUR NAME<span>.</span></a><div class="footer-nav"><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div><span class="footer-note">© <span id="year"></span> Your Name · All rights reserved</span></div></footer>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.nav');
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+      navigation.classList.toggle('is-open', !isOpen);
+    });
+    navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navigation.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
+    }));
+    document.querySelector('#year').textContent = new Date().getFullYear();
+    const revealItems = document.querySelectorAll('section, .project-card, .experience-row, .info-card');
+    revealItems.forEach((item, index) => {
+      item.classList.add('reveal');
+      item.style.transitionDelay = `${(index % 4) * 65}ms`;
+    });
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    revealItems.forEach(item => revealObserver.observe(item));
+    document.querySelectorAll('.image-placeholder').forEach(box => {
+      box.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch') return;
+        const rect = box.getBoundingClientRect();
+        box.style.setProperty('--pointer-x', `${event.clientX - rect.left}px`);
+        box.style.setProperty('--pointer-y', `${event.clientY - rect.top}px`);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -33,7 +33,7 @@
     .button{min-height:52px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:16px;border:1px solid var(--purple);color:white;background:transparent;font:500 11px var(--mono);letter-spacing:.13em;text-transform:uppercase;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
     .button:hover{background:var(--purple);color:#110719;box-shadow:0 0 26px rgba(148,75,243,.35);transform:translateY(-3px)}
     .button .arrow{font:18px var(--sans);line-height:1}
-    .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(42px,6vw,92px);padding:52px 0 50px}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(32px,3vw,52px);padding:52px 0 50px}
     .hero-copy{min-width:0;max-width:620px}
     h1,h2,h3,p{margin-top:0}
     h1,h2,h3,h4{font-family:var(--display)}
@@ -48,7 +48,7 @@
     .image-placeholder::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(148,75,243,.18),transparent 44%),radial-gradient(ellipse at 50% 110%,rgba(100,50,175,.17),transparent 54%);transition:opacity .3s}
     .image-placeholder:hover{transform:translateY(-6px);border-color:rgba(148,75,243,.75);box-shadow:0 18px 55px rgba(70,19,109,.27)}
     .hero-image:hover{transform:none;border-color:transparent;box-shadow:none;background:transparent}
-    .hero-image{height:auto;aspect-ratio:3/2;min-height:0;margin-top:0;overflow:visible;border-color:transparent;background:transparent;perspective:1100px}
+    .hero-image{width:112%;height:auto;aspect-ratio:3/2;min-height:0;margin-top:0;overflow:visible;border-color:transparent;background:transparent;perspective:1100px;justify-self:end}
     .hero-image .hero-preview,.project-image .project-preview,.experience-image .experience-preview,.about-image .about-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     .hero-image .hero-preview{z-index:0;object-position:center}
     .hero-image .hero-shapes{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;pointer-events:none;transform-origin:center;transition:transform .9s cubic-bezier(.22,.61,.36,1);will-change:transform}
@@ -91,6 +91,9 @@
     .project-feature-copy{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,68px);background:#0d0b10}
     .project-category-heading{margin:12px 0}
     .project-category-heading h3{margin:0;color:#f7f5fb;font-size:clamp(44px,5vw,72px);line-height:.98;letter-spacing:-.045em;text-transform:capitalize}
+    .project-feature-copy{position:relative;overflow:visible}
+    .project-feature-copy::after{position:absolute;right:-42px;bottom:-48px;width:180px;height:180px;border:1px solid rgba(148,75,243,.26);content:"";transform:rotate(45deg);animation:feature-diamond 7s ease-in-out infinite;pointer-events:none}
+    @keyframes feature-diamond{0%,100%{transform:rotate(45deg) scale(.92);border-color:rgba(148,75,243,.18)}50%{transform:rotate(135deg) scale(1.08);border-color:rgba(198,169,255,.52);box-shadow:0 0 26px rgba(148,75,243,.16)}}
     .project-feature-copy p{max-width:520px;margin:0;color:#d0c9d5;font-size:clamp(14px,1.15vw,17px);line-height:1.65}
     .project-feature-note{display:flex;align-items:center;gap:12px;margin-top:20px;color:var(--purple-light);font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
     .project-feature-note::before{content:"";width:34px;height:1px;background:var(--purple)}
@@ -120,7 +123,9 @@
     .project-support-grid .project-info p{font-size:12px;line-height:1.35}
     .project-card--contain .project-preview{object-fit:contain}
     .project-card:hover .project-image{transform:none;border-color:transparent;box-shadow:none}
-    .project-open{display:block;width:100%;min-width:0;max-width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+    .project-open{position:relative;display:block;width:100%;min-width:0;max-width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;transform:perspective(1100px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transform-origin:center;transform-style:preserve-3d;will-change:transform}
+    .project-open::after{position:absolute;inset:-1px;z-index:7;content:"";pointer-events:none;border:1px solid rgba(198,169,255,.18);opacity:.35;transition:opacity .25s,border-color .25s,box-shadow .25s}
+    .project-card:hover .project-open::after{opacity:1;border-color:rgba(198,169,255,.78);box-shadow:0 0 32px rgba(148,75,243,.22),inset 0 0 20px rgba(148,75,243,.08)}
     .project-image::before{display:none}
     .project-card:hover .project-image::before{display:none}
     .project-image::after{z-index:2;background:none;pointer-events:none}
@@ -146,6 +151,12 @@
     .about{position:relative;isolation:isolate;background:#111016}
     .about::before{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#944bf3 0%,#6536a8 60%,#35215e 100%);clip-path:inset(calc((1 - var(--about-purple-progress,1))*100%) 0 0);content:"";pointer-events:none;will-change:clip-path}
     .about-grid{position:relative;z-index:1;display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(36px,8vw,120px);align-items:center}
+    .project-web{position:relative;grid-column:1;width:100%;height:clamp(520px,45vw,620px);margin:0;overflow:visible;isolation:isolate;perspective:1100px;transform:rotateX(10deg) rotateZ(-12deg);transform-style:preserve-3d;transform-origin:center}
+    .project-web-headshot{position:absolute;left:50%;top:50%;z-index:auto;width:112%;height:112%;object-fit:contain;object-position:center bottom;transform:translate3d(-50%,-50%,0) rotateZ(12deg);filter:drop-shadow(0 24px 36px rgba(0,0,0,.36));pointer-events:none}
+    .project-web-node{position:absolute;z-index:auto;width:112px;height:80px;overflow:hidden;padding:0;border:1px solid rgba(198,169,255,.42);background:#08070b;color:#fff;transform:translate3d(-50%,-50%,var(--depth-z,0)) rotateZ(12deg);transition:border-color .25s,box-shadow .25s;cursor:pointer;will-change:left,top,transform,opacity,filter}
+    .project-web-node img{width:100%;height:100%;object-fit:cover;transition:filter .25s}
+    .project-web-node:hover{border-color:#fff;box-shadow:0 0 28px rgba(148,75,243,.32);transform:translate3d(-50%,-50%,calc(var(--depth-z,0) + 54px)) rotateZ(12deg) translateY(-12px) scale(1.12)}
+    .project-web-node:hover img{filter:brightness(1.12)}
     .about-image{width:min(100%,440px);min-height:0;aspect-ratio:4/5;justify-self:center;border:10px solid #08070b;box-shadow:0 18px 55px rgba(0,0,0,.32)}
     .about-image:hover{border-color:#08070b}
     .about-image .image-label{display:none}
@@ -159,14 +170,18 @@
     .experience-timeline{position:absolute;left:8px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.12)}
     .experience-progress-fill{display:block;width:100%;height:100%;background:var(--purple);box-shadow:0 0 16px rgba(148,75,243,.6);transform:scaleY(0);transform-origin:top}
     .experience-group-heading{margin:0;padding:24px 0 10px;color:var(--purple-light);font:500 13px var(--mono);text-transform:capitalize}
-    .experience-row{position:relative;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.25fr);gap:clamp(24px,4vw,60px);align-items:center;padding:30px 0;border-top:1px solid var(--line);transition:background .25s}
+    .experience-row{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.25fr);gap:clamp(24px,4vw,60px);align-items:center;padding:30px 0;border-top:1px solid var(--line);transition:background .25s,border-color .25s,box-shadow .25s}
     .experience-row:last-child{border-bottom:1px solid var(--line)}
     .experience-row::before{content:"";position:absolute;left:-42px;top:44px;width:10px;height:10px;border:2px solid var(--purple-light);border-radius:50%;background:var(--bg);box-shadow:0 0 14px rgba(148,75,243,.45);transition:transform .25s,background .25s}
-    .experience-row:hover{background:rgba(148,75,243,.04)}
+    .experience-row::after{position:absolute;inset:0;z-index:-1;content:"";background:radial-gradient(circle at var(--row-x,50%) var(--row-y,50%),rgba(148,75,243,.14),transparent 38%);opacity:0;transition:opacity .25s}
+    .experience-row:hover{background:rgba(148,75,243,.035);border-color:rgba(198,169,255,.38);box-shadow:inset 3px 0 0 var(--purple)}
+    .experience-row:hover::after{opacity:1}
     .experience-row:hover::before{transform:scale(1.35);background:var(--purple-light)}
-    .experience-image{height:clamp(260px,22vw,360px);background:#09080b;--project-glow:rgba(100,50,175,.32)}
+    .experience-image{height:clamp(260px,22vw,360px);background:#09080b;--project-glow:rgba(100,50,175,.32);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
     .experience-image .experience-preview{object-fit:contain}
-    .experience-copy{min-width:0}
+    .experience-copy{min-width:0;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+    .experience-row:hover .experience-image{transform:translateX(8px)!important}
+    .experience-row:hover .experience-copy{transform:translateX(8px)}
     .experience-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
     .experience-date{color:var(--purple-light);font:12px var(--mono);letter-spacing:.08em}
     .experience-tag{padding:7px 10px;border:1px solid rgba(148,75,243,.45);color:var(--purple-light);font:10px var(--mono);letter-spacing:.03em}
@@ -182,8 +197,8 @@
     .info-card h3{margin:0 0 9px;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.025em}
     .info-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
     .info-card--education{border-color:rgba(148,75,243,.42);background:linear-gradient(130deg,rgba(148,75,243,.08),rgba(255,255,255,.015) 60%)}
-    .education-heading{display:flex;justify-content:space-between;align-items:start;gap:18px}
-    .education-logo{width:52px;height:52px;object-fit:contain;padding:5px;background:#fff}
+    .education-heading{display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .education-logo{width:48px;height:48px;object-fit:contain;object-position:center;padding:0;background:transparent;filter:drop-shadow(0 0 10px rgba(198,169,255,.18))}
     .education-lead{max-width:640px;margin:0 0 20px!important;color:#e7dfeb!important;font-size:16px!important;line-height:1.55!important}
     .education-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
     .education-metric{display:flex;min-height:84px;flex-direction:column;justify-content:center;gap:7px;padding:12px;border-top:1px solid rgba(148,75,243,.4);background:rgba(7,6,10,.35)}
@@ -283,7 +298,7 @@
     @keyframes name-glow{0%,90%,100%{text-shadow:none}94%{text-shadow:0 0 18px rgba(148,75,243,.2)}}
     @media(max-width:1000px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;min-height:0;gap:1px}.project-grid>.project-card--featured{grid-column:1;grid-row:1;min-height:460px}.project-grid>.project-feature-copy{grid-column:2;grid-row:1;min-height:460px;padding:clamp(24px,4vw,48px)}.project-grid>.project-support-grid{grid-column:1/-1;grid-row:2}.project-support-grid .project-image{aspect-ratio:1.35}}
     @media(max-width:700px){.hero{grid-template-columns:1fr;gap:30px}.hero-image{height:56vw;min-height:320px}}
-    @media(max-width:850px){.wrap{width:calc(100% - 40px)}.topbar{height:74px}.logo{padding-left:18px}.menu-toggle{display:block;margin-left:auto;border-left:1px solid var(--line);height:100%;padding-inline:20px}.nav{display:none;position:absolute;top:73px;left:-1px;right:-1px;align-self:auto;flex-direction:column;background:#0c0910;border:1px solid var(--line);box-shadow:0 20px 35px rgba(0,0,0,.35)}.nav.is-open{display:flex}.nav a{min-height:54px;border-left:0;border-bottom:1px solid var(--line);padding:0 20px}.hero{grid-template-columns:1fr;gap:30px;padding:56px 0 42px}.hero-bottom{align-items:start;flex-direction:column;gap:22px}.hero-image{height:min(68vw,600px);min-height:320px}.section-heading{align-items:start;flex-direction:column;margin-bottom:30px}.about-grid{grid-template-columns:.8fr 1.2fr;gap:36px}.about-image{min-height:440px}.experience-row{grid-template-columns:minmax(180px,.8fr) 1.2fr;gap:22px}.contact-grid{grid-template-columns:1fr;gap:32px}}
+    @media(max-width:850px){.wrap{width:calc(100% - 40px)}.topbar{height:74px}.logo{padding-left:18px}.menu-toggle{display:block;margin-left:auto;border-left:1px solid var(--line);height:100%;padding-inline:20px}.nav{display:none;position:absolute;top:73px;left:-1px;right:-1px;align-self:auto;flex-direction:column;background:#0c0910;border:1px solid var(--line);box-shadow:0 20px 35px rgba(0,0,0,.35)}.nav.is-open{display:flex}.nav a{min-height:54px;border-left:0;border-bottom:1px solid var(--line);padding:0 20px}.hero{grid-template-columns:1fr;gap:30px;padding:56px 0 42px}.hero-bottom{align-items:start;flex-direction:column;gap:22px}.hero-image{width:100%;height:min(68vw,600px);min-height:320px}.section-heading{align-items:start;flex-direction:column;margin-bottom:30px}.about-grid{grid-template-columns:.8fr 1.2fr;gap:36px}.about-image{min-height:440px}.experience-row{grid-template-columns:minmax(180px,.8fr) 1.2fr;gap:22px}.contact-grid{grid-template-columns:1fr;gap:32px}}
     @media(max-width:640px){.wrap{width:calc(100% - 32px)}.topbar{width:100%}.logo{font-size:23px}.hero{grid-template-columns:1fr;gap:30px;padding:58px 0 32px}h1{font-size:clamp(52px,14vw,84px)}.hero-bottom p{font-size:14px}.hero-actions{width:100%}.hero-actions .button{flex:1;padding-inline:12px;font-size:10px}.hero-image{height:74vw;min-height:280px;margin-top:0}.ticker{margin-bottom:10px}.ticker-group{font-size:12px;gap:18px}section{padding:68px 0}h2{font-size:clamp(39px,11vw,62px)}.project-grid{grid-template-columns:1fr;gap:34px}.project-card:nth-child(n){grid-column:1;margin-top:0}.project-image,.project-card:nth-child(n) .project-image{height:78vw;max-height:440px}.about-grid{grid-template-columns:1fr;gap:28px}.about-image{min-height:330px}.about-copy h2{font-size:clamp(42px,11vw,64px)}.experience-list{padding-left:34px}.experience-timeline{left:6px}.experience-row{grid-template-columns:1fr;gap:18px;padding:24px 0}.experience-row::before{left:-32px;top:38px}.experience-image{height:56vw;min-height:190px;max-height:300px}.experience-row h4{font-size:18px}.skills-panel{margin-top:48px}.skills-heading{align-items:start;flex-direction:column;padding:22px 18px}.skills-heading p{max-width:none}.skills-row{grid-template-columns:1fr;gap:10px;padding:12px 0}.skills-category{padding-left:18px}.skills-window{margin-left:18px}.education-honors ul{grid-template-columns:1fr;gap:5px}.project-dialog{width:calc(100% - 20px);padding:18px}.gallery-stage{grid-template-columns:36px minmax(0,1fr) 36px;gap:8px;margin-top:18px}.gallery-arrow{width:36px;height:48px}.gallery-photo{min-height:200px;aspect-ratio:auto;height:56vw;max-height:360px}.gallery-top h2{font-size:clamp(28px,8vw,42px)}.gallery-footer{align-items:start;flex-direction:column;gap:12px}.info-card{padding:20px}.resume-band{padding:54px 0}.resume-inner{align-items:start;flex-direction:column}.resume-inner h2{font-size:clamp(36px,10vw,56px)}.contact h2{font-size:clamp(48px,13vw,76px)}.footer-row{align-items:start;flex-direction:column}.footer-nav{flex-wrap:wrap;gap:16px}}
     @media(max-width:640px){.project-grid{grid-template-columns:1fr}.project-grid--games .project-card,.project-grid--models .project-card,.project-grid--motion .project-card{grid-column:1}.project-grid--games .project-card--featured .project-image,.project-grid--models .project-card--featured .project-image,.project-grid--motion .project-card--featured .project-image{height:80vw;max-height:420px}.project-grid--games .project-card:not(.project-card--featured) .project-image,.project-grid--models .project-card:not(.project-card--featured) .project-image,.project-grid--motion .project-card:not(.project-card--featured) .project-image{height:72vw;max-height:390px}}
     @media(max-width:640px){.project-grid{grid-template-columns:1fr;grid-template-rows:auto auto auto;min-height:0;gap:1px}.project-grid>.project-card--featured{grid-column:1;grid-row:1;min-height:clamp(400px,105vw,520px)}.project-grid>.project-feature-copy{grid-column:1;grid-row:2;min-height:0;padding:32px 24px}.project-category-heading h3{font-size:clamp(42px,12vw,60px)}.project-grid>.project-support-grid{grid-column:1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}.project-grid--models .project-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-support-grid>.project-card:nth-child(n){grid-column:auto}.project-grid .project-card--featured .project-image{height:auto;max-height:none}.project-support-grid .project-card:nth-child(n) .project-image{height:auto;max-height:none;aspect-ratio:1.15}.project-support-grid .project-info{padding:12px}.project-support-grid .project-info h3{font-size:16px;line-height:1.2}}
@@ -297,7 +312,15 @@
     @media(max-width:850px){.about-image{min-height:0}}
     @media(max-width:640px){.about-image{max-width:320px}.about-copy{padding:24px}}
     @media(max-width:640px){.portfolio .section-heading{margin-bottom:44px}.project-grid--models .project-support-grid{grid-auto-rows:auto;align-items:start}.project-grid--models .project-support-grid .project-info{justify-content:flex-start;gap:8px;min-height:0}}
+    @media(max-width:640px){.project-web{height:520px}.project-web-node{width:104px;height:76px}.project-web-headshot{width:100%}}
     .hero .hero-image{height:auto;min-height:0;aspect-ratio:3/2}
+    body.cursor-diamond,body.cursor-diamond *{cursor:none!important}
+    .diamond-cursor{position:fixed;top:0;left:0;z-index:200;width:18px;height:18px;border:1px solid rgba(198,169,255,.95);pointer-events:none;transform:translate(-50%,-50%) rotate(45deg);transition:width .18s,height .18s,background .18s,border-color .18s;box-shadow:0 0 12px rgba(148,75,243,.45)}
+    .diamond-cursor::after{position:absolute;inset:5px;content:"";background:#fff;box-shadow:0 0 8px rgba(198,169,255,.85)}
+    .diamond-cursor.is-active{width:34px;height:34px;background:rgba(148,75,243,.12);border-color:#fff}
+    .diamond-cursor.is-active::after{inset:13px}
+    .diamond-cursor.is-pressed{width:12px;height:12px}
+    @media(pointer:coarse),(prefers-reduced-motion:reduce){.diamond-cursor{display:none!important}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.ticker-track,.skills-track{animation:none!important}.about::before{clip-path:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
@@ -325,7 +348,7 @@
     </div></div>
     <section class="portfolio wrap" id="portfolio" aria-labelledby="portfolio-title">
       <div class="section-heading"><div><div class="eyebrow">Portfolio</div><h2 id="portfolio-title">Selected work</h2></div><p class="section-copy">Game design, production, 3D, and motion work from collaborative projects. For additional work and project details, visit ArtStation.<br><a href="https://www.artstation.com/justine_huse" target="_blank" rel="noreferrer">Explore my full portfolio ↗</a></p></div>
-      <div class="project-category">
+      <div class="project-category" id="games">
         <div class="project-grid project-grid--games">
           <article class="project-card project-card--featured"><button class="project-open" type="button"><div class="image-placeholder project-image"><span class="image-label">Explore gallery ↗</span></div><div class="project-info"><div><h3>Klash Kitchen</h3><p>Design Director · Production Manager · Dec 2025—Present</p></div></div></button></article>
           <div class="project-feature-copy"><div class="eyebrow">Game design &amp; development</div><div class="project-category-heading"><h3>Games</h3></div><p>Playful mechanics, strong visual identity, and collaborative worlds—from concept through production.</p><div class="project-feature-note">Open a project to explore</div></div>
@@ -335,7 +358,7 @@
           </div>
         </div>
       </div>
-      <div class="project-category">
+      <div class="project-category" id="models">
         <div class="project-grid project-grid--models">
           <article class="project-card project-card--featured project-card--contain"><button class="project-open" type="button"><div class="image-placeholder project-image"><span class="image-label">Explore gallery ↗</span></div><div class="project-info"><div><h3>Spear of Blood</h3><p>3D prop · 2026</p></div></div></button></article>
           <div class="project-feature-copy"><div class="eyebrow">Props &amp; environment art</div><div class="project-category-heading"><h3>3D models</h3></div><p>Hero props and environments built around silhouette, material, and story-rich detail.</p><div class="project-feature-note">Open a project to explore</div></div>
@@ -346,7 +369,7 @@
           </div>
         </div>
       </div>
-      <div class="project-category">
+      <div class="project-category" id="motion">
         <div class="project-grid project-grid--motion">
           <article class="project-card project-card--featured"><button class="project-open" type="button"><div class="image-placeholder project-image"><span class="image-label">Explore gallery ↗</span></div><div class="project-info"><div><h3>Nebbys Awards Intro</h3><p>Motion design · 2026</p></div></div></button></article>
           <div class="project-feature-copy"><div class="eyebrow">Motion &amp; visual storytelling</div><div class="project-category-heading"><h3>Motion graphics</h3></div><p>Short-form visual stories shaped through movement, rhythm, and kinetic typography.</p><div class="project-feature-note">Open a project to explore</div></div>
@@ -361,7 +384,7 @@
       <div class="ticker-group"><span>Game design</span><b>◇</b><span>Production</span><b>◇</b><span>Interactive worlds</span><b>◇</b><span>Team collaboration</span><b>◇</b><span>Visual storytelling</span><b>◇</b></div>
     </div></div>
     <section class="about" id="about" aria-labelledby="about-title"><div class="wrap about-grid">
-      <div class="image-placeholder about-image" role="img" aria-label="Alien Research Shed environment artwork"><img class="about-preview" src="Alien Research Shed copy/cover - Screenshot 2026-10-29 at 12.58.45 PM.png" alt=""><span class="image-label">Alien Research Shed / environment art</span></div>
+      <div class="project-web" aria-label="Selected project covers"></div>
       <div class="about-copy"><div class="eyebrow">About</div><h2 id="about-title">Game Designer With A Production Mindset.</h2><p>Hi, I’m Justine—an Emerging Media Arts Honors student pursuing a BFA at the University of Nebraska–Lincoln. I work across 3D modeling and animation, motion graphics, game design, interactive media, visual effects, and creative technology.</p><p>I’m Production Manager and Design Director for Klash Kitchen at JAC Kitchen Games, leading a 15+ person team. I also served as Visual Designer and Developer for Unpaid Fintern, shaping its UI, visuals, branching story, and HTML/CSS interactions.</p><div class="about-links"><a class="button" href="#contact">Professional contact <span class="arrow">↗</span></a><a class="button" href="https://www.artstation.com/justine_huse" target="_blank" rel="noreferrer">ArtStation <span class="arrow">↗</span></a><a class="button" href="Justine%20Huse%20MASTER%20Resume%202026.pdf" download="Justine Huse MASTER Resume 2026.pdf">Download resume <span class="arrow">↓</span></a></div></div>
     </div></section>
     <section class="wrap experience" id="experience" aria-labelledby="experience-title">
@@ -925,6 +948,132 @@
         element.style.removeProperty(`--${name}-ry`);
       });
     });
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      const openButton = card.querySelector('.project-open');
+      let currentX = 0;
+      let currentY = 0;
+      let targetX = 0;
+      let targetY = 0;
+      let frame = 0;
+      const animateTilt = () => {
+        currentX += (targetX - currentX) * .14;
+        currentY += (targetY - currentY) * .14;
+        openButton.style.setProperty('--tilt-x', `${currentX}deg`);
+        openButton.style.setProperty('--tilt-y', `${currentY}deg`);
+        if (Math.abs(targetX - currentX) > .03 || Math.abs(targetY - currentY) > .03) {
+          frame = requestAnimationFrame(animateTilt);
+        } else {
+          currentX = targetX;
+          currentY = targetY;
+          openButton.style.setProperty('--tilt-x', `${currentX}deg`);
+          openButton.style.setProperty('--tilt-y', `${currentY}deg`);
+          frame = 0;
+        }
+      };
+      const requestTilt = () => {
+        if (!frame) frame = requestAnimationFrame(animateTilt);
+      };
+      card.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        targetX = (0.5 - y) * 8;
+        targetY = (x - 0.5) * 8;
+        requestTilt();
+      });
+      card.addEventListener('pointerleave', () => {
+        targetX = 0;
+        targetY = 0;
+        requestTilt();
+      });
+    });
+
+    const projectWeb = document.querySelector('.project-web');
+    const portrait = document.createElement('img');
+    portrait.className = 'project-web-headshot';
+    portrait.src = 'Headshot Parts/headshot(AboutMe).png';
+    portrait.alt = 'Portrait of Justine Huse';
+    portrait.decoding = 'async';
+    projectWeb.append(portrait);
+    const projectWebNodes = projectGalleries.map((project, index) => {
+      const node = document.createElement('button');
+      node.type = 'button';
+      node.className = 'project-web-node';
+      node.setAttribute('aria-label', `Open ${projectCards[index].querySelector('h3').textContent} gallery`);
+      const cover = document.createElement('img');
+      cover.src = project.cover;
+      cover.alt = '';
+      cover.loading = 'lazy';
+      cover.decoding = 'async';
+      node.append(cover);
+      node.addEventListener('click', () => projectCards[index].querySelector('.project-open').click());
+      projectWeb.append(node);
+      return node;
+    });
+    let carouselAngle = 0;
+    const positionCarousel = time => {
+      carouselAngle += .000055 * Math.max(1, time - (positionCarousel.lastTime || time));
+      positionCarousel.lastTime = time;
+      const width = projectWeb.clientWidth;
+      const height = projectWeb.clientHeight;
+      const radiusX = width * .43;
+      const radiusY = height * .21;
+      projectWebNodes.forEach((node, index) => {
+        const angle = carouselAngle + index * (Math.PI * 2 / projectWebNodes.length);
+        const depth = Math.sin(angle);
+        const x = width / 2 + Math.cos(angle) * radiusX;
+        const y = height / 2 + depth * radiusY;
+        node.style.left = `${x}px`;
+        node.style.top = `${y}px`;
+        node.style.setProperty('--depth-z', `${depth * 92}px`);
+        node.style.opacity = String(.72 + (depth + 1) * .14);
+        node.style.filter = `brightness(${.82 + (depth + 1) * .09})`;
+      });
+      requestAnimationFrame(positionCarousel);
+    };
+    requestAnimationFrame(positionCarousel);
+
+    document.querySelectorAll('.experience-row').forEach(row => {
+      row.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const rect = row.getBoundingClientRect();
+        row.style.setProperty('--row-x', `${event.clientX - rect.left}px`);
+        row.style.setProperty('--row-y', `${event.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+
+    const finePointer = window.matchMedia('(pointer:fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (finePointer.matches && !reducedMotion.matches) {
+      document.body.classList.add('cursor-diamond');
+      const diamondCursor = document.createElement('span');
+      diamondCursor.className = 'diamond-cursor';
+      diamondCursor.setAttribute('aria-hidden', 'true');
+      document.body.append(diamondCursor);
+      let cursorX = window.innerWidth / 2;
+      let cursorY = window.innerHeight / 2;
+      let ringX = cursorX;
+      let ringY = cursorY;
+      window.addEventListener('pointermove', event => {
+        cursorX = event.clientX;
+        cursorY = event.clientY;
+      }, { passive: true });
+      const animateDiamond = () => {
+        ringX += (cursorX - ringX) * .18;
+        ringY += (cursorY - ringY) * .18;
+        diamondCursor.style.transform = `translate(${ringX}px,${ringY}px) translate(-50%,-50%) rotate(45deg)`;
+        requestAnimationFrame(animateDiamond);
+      };
+      animateDiamond();
+      document.addEventListener('pointerover', event => {
+        const target = event.target.closest('a,button,.project-card,.experience-row');
+        diamondCursor.classList.toggle('is-active', Boolean(target));
+      });
+      document.addEventListener('pointerdown', () => diamondCursor.classList.add('is-pressed'));
+      document.addEventListener('pointerup', () => diamondCursor.classList.remove('is-pressed'));
+    }
   </script>
 </body>
 </html>

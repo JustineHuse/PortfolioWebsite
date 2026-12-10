@@ -43,6 +43,9 @@
     @keyframes signal-pulse{0%,100%{opacity:.7;transform:rotate(45deg) scale(.9)}50%{opacity:1;transform:rotate(45deg) scale(1)}}
     .hero-bottom{display:flex;align-items:start;flex-direction:column;gap:24px}
     .hero-bottom p{max-width:500px;margin:0;color:#d0c9d5;font-size:16px;line-height:1.75}
+    .hero-focus{display:flex;flex-wrap:wrap;gap:10px 18px;color:var(--muted);font:500 10px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+    .hero-focus span{display:flex;align-items:center;gap:8px}
+    .hero-focus span::before{width:5px;height:5px;flex:none;background:var(--purple-light);content:"";transform:rotate(45deg)}
     .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
     .image-placeholder{position:relative;overflow:hidden;background:#030304;border:1px solid rgba(148,75,243,.18);isolation:isolate;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
     .image-placeholder::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(148,75,243,.18),transparent 44%),radial-gradient(ellipse at 50% 110%,rgba(100,50,175,.17),transparent 54%);transition:opacity .3s}
@@ -151,17 +154,17 @@
     .about{position:relative;isolation:isolate;background:#111016}
     .about::before{position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#944bf3 0%,#6536a8 60%,#35215e 100%);clip-path:inset(calc((1 - var(--about-purple-progress,1))*100%) 0 0);content:"";pointer-events:none;will-change:clip-path}
     .about-grid{position:relative;z-index:1;display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(36px,8vw,120px);align-items:center}
-    .project-web{position:relative;grid-column:1;width:100%;height:clamp(520px,45vw,620px);margin:0;overflow:visible;isolation:isolate;perspective:1100px;transform:rotateX(10deg) rotateZ(-12deg);transform-style:preserve-3d;transform-origin:center}
-    .project-web-headshot{position:absolute;left:50%;top:50%;z-index:auto;width:112%;height:112%;object-fit:contain;object-position:center bottom;transform:translate3d(-50%,-50%,0) rotateZ(12deg);filter:drop-shadow(0 24px 36px rgba(0,0,0,.36));pointer-events:none}
-    .project-web-node{position:absolute;z-index:auto;width:112px;height:80px;overflow:hidden;padding:0;border:1px solid rgba(198,169,255,.42);background:#08070b;color:#fff;transform:translate3d(-50%,-50%,var(--depth-z,0)) rotateZ(12deg);transition:border-color .25s,box-shadow .25s;cursor:pointer;will-change:left,top,transform,opacity,filter}
+    .project-web{position:relative;grid-column:1;width:100%;height:clamp(520px,45vw,620px);margin:0;overflow:visible;isolation:isolate;perspective:1100px;transform-style:preserve-3d}
+    .project-web-headshot{position:absolute;left:50%;top:50%;z-index:3;width:112%;height:112%;object-fit:contain;object-position:center bottom;transform:translate3d(-50%,-50%,0);filter:drop-shadow(0 24px 36px rgba(0,0,0,.36));pointer-events:none}
+    .project-web-node{position:absolute;z-index:var(--depth-index,2);width:112px;height:80px;overflow:hidden;padding:0;border:1px solid rgba(198,169,255,.42);background:#08070b;color:#fff;transform:translate3d(-50%,-50%,var(--depth-z,0)) scale(var(--depth-scale,1));transition:border-color .25s,box-shadow .25s;cursor:pointer;will-change:left,top,transform,opacity,filter}
     .project-web-node img{width:100%;height:100%;object-fit:cover;transition:filter .25s}
-    .project-web-node:hover{border-color:#fff;box-shadow:0 0 28px rgba(148,75,243,.32);transform:translate3d(-50%,-50%,calc(var(--depth-z,0) + 54px)) rotateZ(12deg) translateY(-12px) scale(1.12)}
+    .project-web-node:hover{border-color:#fff;box-shadow:0 0 28px rgba(148,75,243,.32);transform:translate3d(-50%,-50%,calc(var(--depth-z,0) + 54px)) translateY(-12px) scale(calc(var(--depth-scale,1) + .1))}
     .project-web-node:hover img{filter:brightness(1.12)}
     .about-image{width:min(100%,440px);min-height:0;aspect-ratio:4/5;justify-self:center;border:10px solid #08070b;box-shadow:0 18px 55px rgba(0,0,0,.32)}
     .about-image:hover{border-color:#08070b}
     .about-image .image-label{display:none}
     .about-copy{padding:clamp(24px,2.2vw,32px);border:1px solid rgba(255,255,255,.14);background:#08070b;box-shadow:0 20px 56px rgba(0,0,0,.24)}
-    .about-copy h2{font-size:clamp(44px,6vw,78px);margin-bottom:24px;text-transform:capitalize}
+    .about-copy h2{max-width:620px;font-size:clamp(44px,5.2vw,68px);margin-bottom:24px;text-transform:capitalize}
     .section-heading h2,.resume-inner h2{ text-transform:capitalize}
     .about-copy p{max-width:650px;color:#c5bfcb;font-size:15px;line-height:1.9}
     .about-links{display:flex;gap:8px;flex-wrap:nowrap;margin-top:20px}
@@ -309,10 +312,13 @@
     @media(max-width:850px){.contact-grid{align-items:stretch}}
     @media(max-width:640px){.about::before{inset:0;height:100%}.about-copy{padding:24px}}
     @media(max-width:640px){.topbar{padding-inline:16px}.logo{font-size:20px}.brand-mark{width:32px;height:32px}.project-grid{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:22px}.project-grid>.project-feature-copy{grid-column:1;grid-row:1;min-height:0;padding:28px 20px}.project-grid>.project-card--featured{grid-column:1;grid-row:2;min-height:clamp(400px,105vw,520px)}.project-grid>.project-support-grid{grid-column:1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}.project-grid--models .project-support-grid>.project-card:last-child:nth-child(odd){grid-column:1/-1}.project-category + .project-category{margin-top:86px}.project-category + .project-category::before{top:-44px}.project-category + .project-category::after{top:-55px}.project-info,.project-info>div{min-width:0;width:100%}.project-info h3,.project-info p{max-width:100%;overflow-wrap:anywhere}.experience-image{height:70vw;min-height:240px;max-height:340px}.about-copy{padding-left:16px}.contact-actions{grid-template-columns:1fr}}
+    @media(max-width:1200px){.about-grid{grid-template-columns:1fr;gap:28px}.project-web{height:clamp(540px,62vw,680px)}.project-web-headshot{width:100%}}
     @media(max-width:850px){.about-image{min-height:0}}
+    @media(max-width:850px){.project-web-headshot{width:100%}.project-web-node:hover{transform:translate3d(-50%,-50%,var(--depth-z,0)) translateY(-6px) scale(calc(var(--depth-scale,1) + .06))}}
     @media(max-width:640px){.about-image{max-width:320px}.about-copy{padding:24px}}
     @media(max-width:640px){.portfolio .section-heading{margin-bottom:44px}.project-grid--models .project-support-grid{grid-auto-rows:auto;align-items:start}.project-grid--models .project-support-grid .project-info{justify-content:flex-start;gap:8px;min-height:0}}
-    @media(max-width:640px){.project-web{height:520px}.project-web-node{width:104px;height:76px}.project-web-headshot{width:100%}}
+    @media(max-width:640px){.project-web{height:520px}.project-web-node{width:104px;height:76px}}
+    @media(max-width:430px){.about{padding-top:0}.project-web-headshot{object-position:center 20%}}
     .hero .hero-image{height:auto;min-height:0;aspect-ratio:3/2}
     body.cursor-diamond,body.cursor-diamond *{cursor:none!important}
     .diamond-cursor{position:fixed;top:0;left:0;z-index:200;width:18px;height:18px;border:1px solid rgba(198,169,255,.95);pointer-events:none;transform:translate(-50%,-50%) rotate(45deg);transition:width .18s,height .18s,background .18s,border-color .18s;box-shadow:0 0 12px rgba(148,75,243,.45)}
@@ -336,8 +342,9 @@
   </header>
   <main id="top">
     <section class="wrap hero" aria-labelledby="hero-title">
-      <div class="hero-copy"><div class="eyebrow">Emerging Media Arts · University of Nebraska–Lincoln</div><h1 id="hero-title">Justine Huse</h1><p class="hero-role">Game Design &amp; Production</p>
-        <div class="hero-bottom"><p>3D Art and Game Design Student at the University of Nebraska Lincoln in the Emerging Media Arts Program. Minors in Software Development and Audio Technology.</p>
+      <div class="hero-copy"><div class="eyebrow">Emerging Media Arts Honors · University of Nebraska–Lincoln</div><h1 id="hero-title">Justine Huse</h1><p class="hero-role">Game Design &amp; Production</p>
+        <div class="hero-bottom"><p>I shape playful, story-rich experiences from first idea to final build—bringing together 3D art, game design, and production leadership.</p>
+          <div class="hero-focus" aria-label="Creative focus"><span>3D &amp; worldbuilding</span><span>Game development</span><span>Production leadership</span></div>
           <div class="hero-actions"><a class="button" href="https://www.artstation.com/justine_huse" target="_blank" rel="noreferrer">View ArtStation <span class="arrow">↗</span></a><a class="button" href="#portfolio">Selected work <span class="arrow">↓</span></a></div>
         </div>
       </div>
@@ -385,7 +392,7 @@
     </div></div>
     <section class="about" id="about" aria-labelledby="about-title"><div class="wrap about-grid">
       <div class="project-web" aria-label="Selected project covers"></div>
-      <div class="about-copy"><div class="eyebrow">About</div><h2 id="about-title">Game Designer With A Production Mindset.</h2><p>Hi, I’m Justine—an Emerging Media Arts Honors student pursuing a BFA at the University of Nebraska–Lincoln. I work across 3D modeling and animation, motion graphics, game design, interactive media, visual effects, and creative technology.</p><p>I’m Production Manager and Design Director for Klash Kitchen at JAC Kitchen Games, leading a 15+ person team. I also served as Visual Designer and Developer for Unpaid Fintern, shaping its UI, visuals, branching story, and HTML/CSS interactions.</p><div class="about-links"><a class="button" href="#contact">Professional contact <span class="arrow">↗</span></a><a class="button" href="https://www.artstation.com/justine_huse" target="_blank" rel="noreferrer">ArtStation <span class="arrow">↗</span></a><a class="button" href="Justine%20Huse%20MASTER%20Resume%202026.pdf" download="Justine Huse MASTER Resume 2026.pdf">Download resume <span class="arrow">↓</span></a></div></div>
+      <div class="about-copy"><div class="eyebrow">Behind the work</div><h2 id="about-title">About Me</h2><p>I’m Justine, a designer and maker drawn to stories that invite people to explore, play, and connect. I bring together 3D art, animation, motion graphics, game design, and creative technology to turn a first sketch into a lived-in experience.</p><p>I’m also a collaborator and leader. As Production Manager and Design Director for Klash Kitchen, I help guide a 15-person team from early ideas to a unified final game—balancing creative direction, clear production plans, and the details that make a world memorable.</p><div class="about-links"><a class="button" href="#contact">Professional contact <span class="arrow">↗</span></a><a class="button" href="https://www.artstation.com/justine_huse" target="_blank" rel="noreferrer">ArtStation <span class="arrow">↗</span></a><a class="button" href="Justine%20Huse%20MASTER%20Resume%202026.pdf" download="Justine Huse MASTER Resume 2026.pdf">Download resume <span class="arrow">↓</span></a></div></div>
     </div></section>
     <section class="wrap experience" id="experience" aria-labelledby="experience-title">
       <div class="section-heading"><div><div class="eyebrow">Background</div><h2 id="experience-title">Experience</h2></div><p class="section-copy">Game leadership, interactive design, creative technology, and visual communication have shaped how I bring ideas to life.</p></div>
@@ -1018,18 +1025,30 @@
       positionCarousel.lastTime = time;
       const width = projectWeb.clientWidth;
       const height = projectWeb.clientHeight;
-      const radiusX = width * .43;
-      const radiusY = height * .21;
+      const compactOrbit = width <= 450;
+      const radiusX = width * (compactOrbit ? .38 : .46);
+      const radiusY = height * (compactOrbit ? .28 : .29);
+      const centerX = width * .5;
+      const centerY = height * (compactOrbit ? .60 : .55);
+      const orbitTilt = compactOrbit ? 0 : -14 * Math.PI / 180;
+      const tiltCos = Math.cos(orbitTilt);
+      const tiltSin = Math.sin(orbitTilt);
       projectWebNodes.forEach((node, index) => {
         const angle = carouselAngle + index * (Math.PI * 2 / projectWebNodes.length);
         const depth = Math.sin(angle);
-        const x = width / 2 + Math.cos(angle) * radiusX;
-        const y = height / 2 + depth * radiusY;
+        const depthProgress = (depth + 1) / 2;
+        const orbitX = Math.cos(angle) * radiusX;
+        const orbitY = depth * radiusY;
+        const x = centerX + orbitX * tiltCos - orbitY * tiltSin;
+        const y = centerY + orbitX * tiltSin + orbitY * tiltCos;
+        const foreground = depth > (compactOrbit ? .28 : 0);
         node.style.left = `${x}px`;
         node.style.top = `${y}px`;
-        node.style.setProperty('--depth-z', `${depth * 92}px`);
-        node.style.opacity = String(.72 + (depth + 1) * .14);
-        node.style.filter = `brightness(${.82 + (depth + 1) * .09})`;
+        node.style.setProperty('--depth-z', `${foreground ? depth * 170 : -Math.abs(depth) * 45 - 12}px`);
+        node.style.setProperty('--depth-index', foreground ? '4' : '1');
+        node.style.setProperty('--depth-scale', String(.9 + depthProgress * .2));
+        node.style.opacity = String(.36 + depthProgress * .64);
+        node.style.filter = `brightness(${.48 + depthProgress * .62}) blur(${(1 - depthProgress) * .8}px)`;
       });
       requestAnimationFrame(positionCarousel);
     };
